@@ -9,7 +9,7 @@ scripts:
 ---
 <div style="width: 100%; text-align: center; margin: 40px auto 40px;">
 <h2 style="font-family: Raleway, sans-serif; font-size: 24px; color: #54595f; font-weight: 400; text-transform: uppercase; letter-spacing: normal; margin: 0 0 16px;">Content Creation</h2>
-<p style="margin: 0 0 16px;"><a href="https://www.instagram.com/elizabeth.arnau/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; font-size: 18px; color: #54595f; text-decoration: none;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>@elizabeth.arnau</a></p>
+<p style="margin: 0 0 16px;"><a class="cc-ig" href="https://www.instagram.com/elizabeth.arnau/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg><span>@elizabeth.arnau</span></a></p>
 <p style="font-size: 18px; line-height: 1.6; color: #54595f; margin: 0;">Creative Direction &middot; UGC &middot; Branded Content &middot; Social Media Management &middot; Photography &middot; Video</p>
 </div>
 <div class="cc-covers">
@@ -32,6 +32,12 @@ scripts:
 </div>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+.cc-ig { position: relative; display: inline-flex; align-items: center; gap: 10px; font-size: 19px; letter-spacing: 3.7px; color: #54595f; text-decoration: none; overflow: hidden; padding: 2px 0; }
+.cc-ig svg { width: 24px; height: 24px; flex: none; }
+.cc-ig span { margin-right: -3.7px; }
+.cc-ig::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(90deg, rgba(255,20,170,0) 0%, #ff14aa 50%, rgba(255,20,170,0) 100%); mix-blend-mode: lighten; transform: translateX(-120%); animation: cc-ig-shine 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes cc-ig-shine { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(240%); } }
+@media (prefers-reduced-motion: reduce) { .cc-ig::after { animation: none; display: none; } }
 .cc-covers { max-width: 1300px; margin: 0 auto 60px; padding: 0 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .cc-cover-item { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
 .cc-cover-title { width: 100%; box-sizing: border-box; display: block; font-family: 'Bebas Neue', Raleway, sans-serif; font-size: clamp(24px, 2vw, 32px); font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: #2b2b2b; text-decoration: none; padding-bottom: 10px; border-bottom: 2px solid #2b2b2b; transition: color .25s ease, border-color .25s ease; }
