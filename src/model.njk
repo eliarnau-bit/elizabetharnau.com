@@ -11,6 +11,7 @@ scripts:
 <h2 style="font-family: Raleway, sans-serif; font-size: 24px; color: #54595f; font-weight: 400; text-transform: uppercase; letter-spacing: normal; margin: 0 0 16px;">International Model &amp; Actress</h2>
 <p style="font-size: 18px; line-height: 1.6; color: #54595f; margin: 0;">Height 176cm &middot; 85-66-90 &middot; Clothing size: S &middot; Shoe size: 40 &middot; Hair &amp; Eyes: brown</p>
 <p style="font-size: 18px; line-height: 1.6; color: #54595f; margin: 0;">Languages: Spanish &middot; Catalan &middot; English &middot; French</p>
+<p style="margin: 16px 0 0;"><a class="cc-ig" href="https://www.instagram.com/elizabeth.arnau/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg><span>@elizabeth.arnau</span></a></p>
 <div class="model-popup-buttons">
 <button type="button" class="model-popup-btn" data-popup="polaroids">Polaroids</button>
 <button type="button" class="model-popup-btn" data-popup="videowalk">Videowalk</button>
@@ -121,6 +122,12 @@ scripts:
 </div>
 
 <style>
+.cc-ig { position: relative; display: inline-flex; align-items: center; gap: 10px; font-size: 19px; letter-spacing: 3.7px; color: #54595f; text-decoration: none; overflow: hidden; padding: 2px 0; }
+.cc-ig svg { width: 24px; height: 24px; flex: none; }
+.cc-ig span { margin-right: -3.7px; }
+.cc-ig::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(90deg, rgba(255,20,170,0) 0%, #ff14aa 50%, rgba(255,20,170,0) 100%); mix-blend-mode: lighten; transform: translateX(-120%); animation: cc-ig-shine 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes cc-ig-shine { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(240%); } }
+@media (prefers-reduced-motion: reduce) { .cc-ig::after { animation: none; display: none; } }
 .art-grid{
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
