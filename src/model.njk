@@ -45,10 +45,16 @@ scripts:
   <div class="model-popup-inner">
     <button type="button" class="model-popup-close" aria-label="Close">&times;</button>
     <h3 class="model-popup-title">Compcard</h3>
-    <div class="model-popup-gallery">
-      <img src="/assets/images/2026/09/compcard.jpg" alt="Elizabeth Arnau comp card">
+    <div class="model-compcards">
+      <figure>
+        <img src="/assets/images/2026/12/compcard-1.jpg" alt="Elizabeth Arnau comp card 1">
+        <a class="model-popup-download" href="/assets/images/2026/12/compcard-1-full.jpg" download="Elizabeth-Arnau-Compcard-1.jpg">Download full size</a>
+      </figure>
+      <figure>
+        <img src="/assets/images/2026/12/compcard-2.jpg" alt="Elizabeth Arnau comp card 2">
+        <a class="model-popup-download" href="/assets/images/2026/12/compcard-2-full.jpg" download="Elizabeth-Arnau-Compcard-2.jpg">Download full size</a>
+      </figure>
     </div>
-    <a class="model-popup-download" href="/assets/images/2026/09/compcard.jpg" download="Elizabeth-Arnau-Compcard.jpg">Download full size</a>
   </div>
 </div>
 <div class="art-grid">
@@ -243,6 +249,10 @@ scripts:
   border-color: #88bec1;
   outline: none;
 }
+.model-compcards figure{ margin: 0 0 40px; }
+.model-compcards figure:last-child{ margin-bottom: 0; }
+.model-compcards img{ width: 100%; height: auto; display: block; }
+.model-compcards .model-popup-download{ margin-top: 16px; }
 .model-popup-close{
   position: absolute;
   top: 12px;
