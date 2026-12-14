@@ -28,7 +28,7 @@
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Italianno&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Italianno&family=Nothing+You+Could+Do&display=swap">
 <style>
 .elementor-element-1400c4b > .elementor-widget-wrap{ padding-left:0 !important; padding-right:0 !important; }
 .ea-hdr-icons{ width:100%; margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 26px; }
@@ -59,20 +59,29 @@
 <script async src="https://cdn.snipcart.com/themes/v3.7.1/default/snipcart.js"></script>
 <style>
 .ea-cart-shop{ display:block; margin:8px 16px 16px; padding:16px 20px; text-align:center; text-decoration:none; background:#fff0f4; border:1px solid #ffb8ca; border-radius:4px; transition: background .2s ease; }
+.ea-cart-shop--empty{ margin:24px auto; width:100%; max-width:320px; box-sizing:border-box; }
 .ea-cart-shop:hover{ background:#ffe3eb; }
-.ea-cart-shop-title{ display:block; font-family:"Italianno", cursive; font-size:36px; line-height:1.1; color:#f2849f; }
+.ea-cart-shop-title{ display:block; font-family:"Nothing You Could Do", cursive; font-size:24px; line-height:1.1; color:#f2849f; }
 .ea-cart-shop-sub{ display:block; margin-top:6px; font-family: Raleway, sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#54595f; }
 </style>
 <script>
 (function(){
   function addShopButton(){
-    var header = document.querySelector("#snipcart .snipcart-cart__secondary-header");
-    if (!header || header.parentNode.querySelector(".ea-cart-shop")) return;
-    var a = document.createElement("a");
-    a.className = "ea-cart-shop";
-    a.href = "https://elizabetharnau.com/shop/";
-    a.innerHTML = '<span class="ea-cart-shop-title">It\'s shopping time!</span><span class="ea-cart-shop-sub">Discover my shop&nbsp;<span style="color:#f2849f">&#9829;</span></span>';
-    header.insertAdjacentElement("afterend", a);
+    var root = document.getElementById("snipcart");
+    if (!root) return;
+    var emptyTitle = root.querySelector(".snipcart-empty-cart__title");
+    var target = emptyTitle || root.querySelector(".snipcart-cart__secondary-header");
+    if (!target) return;
+    var a = root.querySelector(".ea-cart-shop");
+    if (a && a.previousElementSibling === target) return;
+    if (!a) {
+      a = document.createElement("a");
+      a.className = "ea-cart-shop";
+      a.href = "https://elizabetharnau.com/shop/";
+      a.innerHTML = '<span class="ea-cart-shop-title">It\'s shopping time!</span><span class="ea-cart-shop-sub">Discover my shop&nbsp;<span style="color:#f2849f">&#9829;</span></span>';
+    }
+    a.classList.toggle("ea-cart-shop--empty", !!emptyTitle);
+    target.insertAdjacentElement("afterend", a);
   }
   function watch(){
     new MutationObserver(addShopButton).observe(document.body, { childList: true, subtree: true });
