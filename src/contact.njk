@@ -13,6 +13,7 @@ scripts:
     <a href="mailto:eliarnau@gmail.com">eliarnau@gmail.com</a>
   </p>
 
+  <div class="ea-contact-body">
   <form class="ea-contact-form" action="https://formspree.io/f/mkodzgqj" method="POST">
     <label for="name">Name</label>
     <input type="text" id="name" name="name" required>
@@ -25,11 +26,13 @@ scripts:
 
     <button type="submit" class="button">Send message</button>
   </form>
+  <img class="ea-contact-art" src="/assets/images/2026/12/contact-illustration.webp" alt="Fashion illustration by Elizabeth Arnau: a woman in red holding a letter" width="1254" height="1254">
+  </div>
 </div>
 
 <style>
 .ea-contact{
-  max-width: 600px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 40px;
   text-align: center;
@@ -41,6 +44,17 @@ scripts:
 }
 .ea-contact-email a{
   color: #72c5e9;
+}
+.ea-contact-body{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.ea-contact-art{
+  width: 100%;
+  height: auto;
+  display: block;
 }
 .ea-contact-form{
   display: flex;
@@ -69,6 +83,10 @@ scripts:
   cursor: pointer;
   border: none;
   align-self: center;
+}
+@media (max-width: 800px){
+  .ea-contact-body{ grid-template-columns: 1fr; gap: 40px; }
+  .ea-contact-art{ max-width: 360px; margin: 0 auto; }
 }
 @media (max-width: 600px){
   .ea-contact{ padding: 20px; }
