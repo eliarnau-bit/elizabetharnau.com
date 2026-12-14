@@ -28,7 +28,15 @@
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Great+Vibes&display=swap">
+<style>
+.elementor-element-1400c4b > .elementor-widget-wrap{ padding-left:0 !important; padding-right:0 !important; }
+.ea-hdr-icons{ width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 26px; }
+.ea-hdr-link{ display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+.ea-hdr-link img{ width:35px; height:35px; display:block; transition: transform .2s ease; }
+.ea-hdr-link:hover img{ transform: scale(1.1); }
+.ea-hdr-script{ font-family:"Great Vibes", cursive; font-size:26px; line-height:1; color:#f2849f; white-space:nowrap; }
+</style>
 <link rel="preconnect" href="https://app.snipcart.com">
 <link rel="preconnect" href="https://cdn.snipcart.com">
 <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.7.1/default/snipcart.css">
@@ -48,5 +56,29 @@
 {% block scripts %}{% endblock %}
 <div hidden id="snipcart" data-api-key="{{ snipcart.publicApiKey }}" data-config-modal-style="side"></div>
 <script async src="https://cdn.snipcart.com/themes/v3.7.1/default/snipcart.js"></script>
+<style>
+.ea-cart-shop{ display:block; margin:8px 16px 16px; padding:16px 20px; text-align:center; text-decoration:none; background:#fff0f4; border:1px solid #ffb8ca; border-radius:4px; transition: background .2s ease; }
+.ea-cart-shop:hover{ background:#ffe3eb; }
+.ea-cart-shop-title{ display:block; font-family:"Great Vibes", cursive; font-size:30px; line-height:1.1; color:#f2849f; }
+.ea-cart-shop-sub{ display:block; margin-top:6px; font-family: Raleway, sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#54595f; }
+</style>
+<script>
+(function(){
+  function addShopButton(){
+    var header = document.querySelector("#snipcart .snipcart-cart__secondary-header");
+    if (!header || header.parentNode.querySelector(".ea-cart-shop")) return;
+    var a = document.createElement("a");
+    a.className = "ea-cart-shop";
+    a.href = "https://elizabetharnau.com/shop/";
+    a.innerHTML = '<span class="ea-cart-shop-title">It\'s shopping time!</span><span class="ea-cart-shop-sub">Discover my shop <span style="color:#f2849f">&#9829;</span></span>';
+    header.insertAdjacentElement("afterend", a);
+  }
+  function watch(){
+    new MutationObserver(addShopButton).observe(document.body, { childList: true, subtree: true });
+    addShopButton();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+})();
+</script>
 </body>
 </html>
