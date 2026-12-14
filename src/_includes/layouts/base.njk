@@ -59,7 +59,9 @@ a.ea-hdr-link:hover img, .ea-hdr-link a:hover img{ transform: scale(1.1); }
 <script async src="https://cdn.snipcart.com/themes/v3.7.1/default/snipcart.js"></script>
 <style>
 .ea-cart-shop{ display:block; margin:8px 16px 16px; padding:16px 20px; text-align:center; text-decoration:none; background:#fff0f4; border:1px solid #ffb8ca; border-radius:4px; transition: background .2s ease; }
-#snipcart .snipcart-empty-cart__title{ height:auto !important; margin-top:80px !important; }
+#snipcart .snipcart-modal__container{ z-index:2147483000 !important; }
+#snipcart .snipcart-empty-cart__title{ height:auto !important; margin-top:20px !important; }
+.ea-empty-cart-art{ display:block; width:96px; height:auto; margin:70px auto 0; }
 #snipcart .snipcart-empty-cart > .snipcart-button-secondary{ display:none !important; }
 .ea-cart-shop--empty{ margin:24px auto; width:100%; max-width:320px; box-sizing:border-box; }
 .ea-cart-shop:hover{ background:#ffe3eb; }
@@ -80,7 +82,10 @@ a.ea-hdr-link:hover img, .ea-hdr-link a:hover img{ transform: scale(1.1); }
       a = document.createElement("a");
       a.className = "ea-cart-shop";
       a.href = "https://elizabetharnau.com/shop/";
-      a.innerHTML = '<span class="ea-cart-shop-title">It\'s shopping time!</span><span class="ea-cart-shop-sub">Discover my shop&nbsp;<span style="color:#f2849f">&#9829;</span></span>';
+      a.innerHTML = '<span class="ea-cart-shop-title">It\'s shopping time!</span><span class="ea-cart-shop-sub">Discover my shop&nbsp;<span style="color:#f2849f; display:inline;">&#9829;</span></span>';
+    }
+    if (emptyTitle && !(emptyTitle.previousElementSibling && emptyTitle.previousElementSibling.classList.contains("ea-empty-cart-art"))) {
+      emptyTitle.insertAdjacentHTML("beforebegin", '<svg class="ea-empty-cart-art" viewBox="0 0 96 80" fill="none" stroke="#f2849f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12l11 44h50l9-32H21"/><path d="M29 60h48"/><circle cx="35" cy="70" r="5"/><circle cx="70" cy="70" r="5"/><path d="M45 30h28M48 40h22" stroke-width="1.4" opacity=".55"/></svg>');
     }
     a.classList.toggle("ea-cart-shop--empty", !!emptyTitle);
     target.insertAdjacentElement("afterend", a);
